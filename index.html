@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>井冈山革命根据地人物关系图谱</title>
+  <!-- 本地引入G6 -->
+  <script src="./js/g6.min.js"></script>
+  <!-- 引入样式 -->
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <!-- 顶部功能栏 -->
+  <div class="header">
+    <h1 class="title">井冈山革命根据地人物关系图谱</h1>
+    <div class="filter-box">
+      <label for="nodeFilter">人物筛选：</label>
+      <select id="nodeFilter" title="选择要筛选的人物">
+        <option value="all">全部人物</option>
+        <option value="maozedong">毛泽东</option>
+        <option value="zhude">朱德</option>
+        <option value="chenyi">陈毅</option>
+        <option value="pengdehuai">彭德怀</option>
+        <option value="tanzhenlin">谭震林</option>
+        <option value="chenzhengren">陈正人</option>
+        <option value="longchaoqing">龙超清</option>
+        <option value="chenshao">陈韶</option>
+        <option value="liuzuoshu">刘作述</option>
+        <option value="wengenzong">文根宗</option>
+        <option value="zhoulu">周鲁</option>
+        <option value="ouyangluo">欧阳洛</option>
+        <option value="zhuyiyue">朱亦岳</option>
+        <option value="wangxinya">王新亚</option>
+        <option value="yuanwencai">袁文才</option>
+        <option value="wangzuo">王佐</option>
+        <option value="hetingying">何挺颖</option>
+        <option value="chenhao">陈浩</option>
+        <option value="hechanggong">何长工</option>
+        <option value="wanxixian">宛希先</option>
+        <option value="yuandesheng">袁德生</option>
+        <option value="duxiujing">杜修经</option>
+        <option value="gongchu">龚楚</option>
+        <option value="tangtianji">唐天际</option>
+        <option value="bizhanyun">毕占云</option>
+        <option value="zhangwei">张威</option>
+        <option value="zhuchangxie">朱昌偕</option>
+        <option value="dengqianyuan">邓乾元</option>
+        <option value="liutianqian">刘天干</option>
+        <option value="liuzongyi">刘宗义</option>
+        <option value="tengdaiyuan">滕代远</option>
+      </select>
+    </div>
+    <div class="path-search">
+      <label for="sourceNode">路径查询：</label>
+      <select id="sourceNode" title="起点人物">
+        <option value="maozedong">毛泽东</option>
+        <option value="zhude">朱德</option>
+        <option value="chenyi">陈毅</option>
+        <option value="pengdehuai">彭德怀</option>
+        <option value="tanzhenlin">谭震林</option>
+        <option value="chenzhengren">陈正人</option>
+        <option value="longchaoqing">龙超清</option>
+        <option value="chenshao">陈韶</option>
+        <option value="liuzuoshu">刘作述</option>
+        <option value="wengenzong">文根宗</option>
+        <option value="zhoulu">周鲁</option>
+        <option value="ouyangluo">欧阳洛</option>
+        <option value="zhuyiyue">朱亦岳</option>
+        <option value="wangxinya">王新亚</option>
+        <option value="yuanwencai">袁文才</option>
+        <option value="wangzuo">王佐</option>
+        <option value="hetingying">何挺颖</option>
+        <option value="chenhao">陈浩</option>
+        <option value="hechanggong">何长工</option>
+        <option value="wanxixian">宛希先</option>
+        <option value="yuandesheng">袁德生</option>
+        <option value="duxiujing">杜修经</option>
+        <option value="gongchu">龚楚</option>
+        <option value="tangtianji">唐天际</option>
+        <option value="bizhanyun">毕占云</option>
+        <option value="zhangwei">张威</option>
+        <option value="zhuchangxie">朱昌偕</option>
+        <option value="dengqianyuan">邓乾元</option>
+        <option value="liutianqian">刘天干</option>
+        <option value="liuzongyi">刘宗义</option>
+        <option value="tengdaiyuan">滕代远</option>
+      </select>
+      <span>→</span>
+      <select id="targetNode" title="终点人物">
+        <option value="maozedong">毛泽东</option>
+        <option value="zhude">朱德</option>
+        <option value="chenyi">陈毅</option>
+        <option value="pengdehuai">彭德怀</option>
+        <option value="tanzhenlin">谭震林</option>
+        <option value="chenzhengren">陈正人</option>
+        <option value="longchaoqing">龙超清</option>
+        <option value="chenshao">陈韶</option>
+        <option value="liuzuoshu">刘作述</option>
+        <option value="wengenzong">文根宗</option>
+        <option value="zhoulu">周鲁</option>
+        <option value="ouyangluo">欧阳洛</option>
+        <option value="zhuyiyue">朱亦岳</option>
+        <option value="wangxinya">王新亚</option>
+        <option value="yuanwencai">袁文才</option>
+        <option value="wangzuo">王佐</option>
+        <option value="hetingying">何挺颖</option>
+        <option value="chenhao">陈浩</option>
+        <option value="hechanggong">何长工</option>
+        <option value="wanxixian">宛希先</option>
+        <option value="yuandesheng">袁德生</option>
+        <option value="duxiujing">杜修经</option>
+        <option value="gongchu">龚楚</option>
+        <option value="tangtianji">唐天际</option>
+        <option value="bizhanyun">毕占云</option>
+        <option value="zhangwei">张威</option>
+        <option value="zhuchangxie">朱昌偕</option>
+        <option value="dengqianyuan">邓乾元</option>
+        <option value="liutianqian">刘天干</option>
+        <option value="liuzongyi">刘宗义</option>
+        <option value="tengdaiyuan">滕代远</option>
+      </select>
+      <button id="searchPath">查询路径</button>
+      <button id="resetGraph">重置图谱</button>
+    </div>
+  </div>
+
+  <!-- 新增外层容器用于缩放 -->
+  <div id="graph-wrapper">
+    <div id="graph-container"></div>
+  </div>
+
+  <!-- 人物详情弹窗 -->
+  <div id="info-modal">
+    <span class="modal-close" onclick="closeModal()">×</span>
+    <div class="modal-name" id="modal-name"></div>
+    <div class="modal-identity" id="modal-identity"></div>
+    <div class="modal-intro" id="modal-intro"></div>
+  </div>
+
+  <!-- 引入脚本 -->
+  <script src="./js/main.js"></script>
+  <script src="./js/graph.js"></script>
+</body>
+</html>
